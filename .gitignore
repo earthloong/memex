@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.venv/
+venv/
+
+# memex 派生索引（缓存，可重建，不提交）
+.memex.db
+.memex.db-*
+*.db-shm
+*.db-wal
+
+# 本地记忆（开发期不提交）
+.memex/
+
+# 测试 / IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store

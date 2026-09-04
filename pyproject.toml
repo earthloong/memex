@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "memex"
+version = "0.1.0"
+description = "Associative memory for AI agents — cross-platform, git-versioned memory with SQLite FTS5 + vector search and graphify knowledge-graph integration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "earthloong" }]
+keywords = [
+  "ai-agent",
+  "memory",
+  "knowledge-graph",
+  "graphify",
+  "claude-code",
+  "codex",
+  "trae",
+  "cursor",
+  "mcp",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/earthloong/memex"
+Repository = "https://github.com/earthloong/memex"
+
+# 分层依赖：core 零依赖保底；full/mcp/graphify 均可选并优雅降级
+[project.optional-dependencies]
+# 本地向量 + SQLite-vec（语义检索）
+full = ["sqlite-vec", "fastembed"]
+# MCP stdio server
+mcp = ["mcp"]
+# graphify 桥接（也可只用外部已装 CLI，无需此 extra）
+graphify = ["graphifyy"]
+
+[project.scripts]
+memex = "memex.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memex"]
+# 把技能与平台规则作为包内资源打进 wheel（install 命令运行时读取）
+force-include = { "skills" = "memex/skills", "platforms" = "memex/platforms" }
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "skills", "platforms", "templates", "README.md", "pyproject.toml"]
